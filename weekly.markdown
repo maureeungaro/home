@@ -6,7 +6,8 @@ description: Weekly summaries of my work on Geant4/GEMC simulations, CLAS12 soft
 permalink: /weekly/
 ---
 
-Short, high-level summaries of what I worked on each week — compiled from my daily notes every Friday.
+Short, high-level summaries of what I worked on each week — summarized by CLAUDE from my daily notes and from
+the repository commit logs.
 
 <br/>
 
