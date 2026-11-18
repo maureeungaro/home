@@ -1,16 +1,16 @@
+- title: "GEMC and Distributed Simulations update"
+  filename: "gemc/full/hallBCollMeetings/nov-2026"
+  pdf: "yes"
+  occasion: "CLAS Collaboration Meeting, Newport News, Virginia"
+  occasion_url: "https://indico.jlab.org/event/1109/"
+  date: "November 2026"
+
 - title: "Streaming Clas12 Detectors"
   filename: "gemc/sro/fullTalks/update_sept28"
   pdf: "yes"
   occasion: "EPSCI SRO meeting"
   occasion_url: "https://wiki.jlab.org/epsciwiki/index.php/SRO_Meetings"
   date: "Sept 2026"
-
-- title: "Clas12 simulations & GEMC"
-  filename: "gemc/full/hallBCollMeetings/june-2026"
-  pdf: "yes"
-  occasion: "CLAS Collaboration Meeting, Newport News, Virginia"
-  occasion_url: "https://indico.jlab.org/event/1077/"
-  date: "June 2026"
 
 - title: "Real Run Number simulations for CLAS12"
   pdf: "https://misportal.jlab.org/mis/physics/clas12/viewFile.cfm/2025-005.pdf?documentId=183"
