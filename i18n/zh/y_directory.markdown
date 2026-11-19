@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "目录"
+title: "中心"
 description: Curated links and bookmarks for physics, software, computing, documentation, and frequently used resources.
 permalink: /directory/
 lang: zh

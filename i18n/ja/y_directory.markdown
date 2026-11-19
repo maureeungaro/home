@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "ディレクトリ"
+title: "ハブ"
 description: Curated links and bookmarks for physics, software, computing, documentation, and frequently used resources.
 permalink: /directory/
 lang: ja

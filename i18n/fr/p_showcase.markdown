@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Recherche et présentations"
+title: "Vitrine"
 description: Selected papers, talks, tutorials, and technical notes on Geant4, GEMC, CLAS12 simulations, detector work, and nucleon-structure research.
 permalink: /showcase/
 p_baseurl: "https://userweb.jlab.org/~ungaro/slides/"
@@ -13,12 +13,12 @@ human_reviewed: false
 
 # Exposés et notes récents
 
-Séminaires, tutoriels, notes techniques et actualités des collaborations portant sur Geant4, GEMC, la simulation CLAS12 et les travaux sur les détecteurs.
+Séminaires, tutoriels et notes techniques récents, ainsi que des actualités des collaborations autour de Geant4, de GEMC, de la simulation CLAS12 et des travaux sur les détecteurs.
 
 <table class="alternate">
 	<tr>
 		<td> Titre </td>
-		<td> PDF </td>
+		<td> Format </td>
 		<td> Événement </td>
 		<td> Date </td>
 	</tr>
@@ -26,16 +26,8 @@ Séminaires, tutoriels, notes techniques et actualités des collaborations porta
 	{% for presentation in site.data.recent_and_upcoming_presentations %}
 		<tr>
             <td> {{ presentation.title }} </td>
-
-                {% if presentation.pdf == "yes" %}
-                    <td> <a href="{{ page.p_baseurl }}/{{presentation.filename}}.pdf"  target="_blank"> PDF </a> </td>
-                {% elsif presentation.pdf == "no_animation" %}
-                    <td> <a href="{{ page.p_baseurl }}/no_pdf_animation.pdf"           target="_blank"> PDF </a> </td>
-                 {% else %}
-                    <td></td>
-                {% endif %}
-
-                 {% if presentation.occasion_url == "NA" %}
+            <td>{% include presentation-formats.html presentation=presentation %}</td>
+                {% if presentation.occasion_url == "NA" %}
                     <td>{{presentation.occasion}} </td>
                 {% else %}
                      <td> <a href="{{ presentation.occasion_url }}"  target="_blank"> {{presentation.occasion}} </a> </td>
@@ -49,7 +41,7 @@ Séminaires, tutoriels, notes techniques et actualités des collaborations porta
 </table>
 <br/><br/>
 
-# Articles choisis
+# Articles sélectionnés
 
 Articles représentatifs liés à mes travaux sur la simulation, les détecteurs et l'électroproduction de mésons.
 
@@ -73,31 +65,22 @@ Tous les articles de recherche sont répertoriés dans le [profil INSPIRE de Mau
 
 <br/><br/>
 
-# Présentations sur l'électroproduction de mésons
+# Présentations de physique
 
-Présentations choisies :
+Présentations sélectionnées :
 
 <table class="alternate">
 	<tr>
 		<td> Titre </td>
-		<td> PDF </td>
+		<td> Format </td>
 		<td> Événement </td>
 		<td> Date </td>
 	</tr>
-	{% for presentation in site.data.meson_selected_presentations %}
+	{% for presentation in site.data.physics_selected_presentations %}
 		<tr>
             <td> {{ presentation.title }} </td>
-
-                {% if presentation.pdf == "yes" %}
-                    <td> <a href="{{ page.p_baseurl }}/{{presentation.filename}}.pdf" target="_blank"> PDF </a> </td>
-                {% elsif presentation.pdf == "no_animation" %}
-                    <td> <a href="{{ page.p_baseurl }}/no_pdf_animation.pdf"          target="_blank"> PDF </a> </td>
-                {% else %}
-                    <td></td>
-                {% endif %}
-
-
-                 {% if presentation.occasion_url == "NA" %}
+            <td>{% include presentation-formats.html presentation=presentation %}</td>
+                {% if presentation.occasion_url == "NA" %}
                     <td>{{presentation.occasion}} </td>
                 {% else %}
                      <td> <a href="{{ presentation.occasion_url }}"  target="_blank"> {{presentation.occasion}} </a> </td>
@@ -110,35 +93,26 @@ Présentations choisies :
 
 </table>
 
-Toutes les présentations sur l'électroproduction de mésons sont répertoriées dans [Exposés sur l'électroproduction de mésons](/home/showcase/meson).
+Toutes les présentations de physique sont répertoriées dans [Exposés et présentations de physique](/home/showcase/physics).
 
 <br/><br/>
 
-# Compteur Cherenkov à bas seuil (LTCC)
+# Compteur Tcherenkov à bas seuil (LTCC)
 
-Exposés choisis sur le fonctionnement, l'étalonnage et les performances du détecteur LTCC.
+Exposés sélectionnés portant sur le fonctionnement, l'étalonnage et les performances du détecteur LTCC.
 
 <table class="alternate">
 	<tr>
 		<td> Titre </td>
-		<td> PDF </td>
+		<td> Format </td>
 		<td> Événement </td>
 		<td> Date </td>
 	</tr>	
 	{% for presentation in site.data.ltcc_selected_presentations %}
 		<tr>
             <td> {{ presentation.title }} </td>
-
-                {% if presentation.pdf == "yes" %}
-                    <td> <a href="{{ page.p_baseurl }}/{{presentation.filename}}.pdf"  target="_blank"> PDF </a> </td>
-                {% elsif presentation.pdf == "no_animation" %}
-                    <td> <a href="{{ page.p_baseurl }}/no_pdf_animation.pdf"           target="_blank"> PDF </a> </td>
-                 {% else %}
-                    <td></td>
-                {% endif %}
-
-
-                 {% if presentation.occasion_url == "NA" %}
+            <td>{% include presentation-formats.html presentation=presentation %}</td>
+                {% if presentation.occasion_url == "NA" %}
                     <td>{{presentation.occasion}} </td>
                 {% else %}
                      <td> <a href="{{ presentation.occasion_url }}"  target="_blank"> {{presentation.occasion}} </a> </td>
@@ -151,34 +125,26 @@ Exposés choisis sur le fonctionnement, l'étalonnage et les performances du dé
 
 </table>
 
-Toutes les présentations sur le LTCC sont répertoriées dans [Exposés sur le compteur Cherenkov à bas seuil](/home/showcase/ltcc).
+Toutes les présentations sur le LTCC sont répertoriées dans [Exposés sur le compteur Tcherenkov à bas seuil](/home/showcase/ltcc).
 
 <br/><br/>
 
 # Geant4
 
-Tutoriels et présentations choisis destinés aux utilisateurs de Geant4 à JLab et lors d'ateliers connexes.
+Tutoriels et présentations sélectionnés pour les utilisateurs de Geant4 au JLab et lors d'ateliers connexes.
 
 <table class="alternate">
 	<tr>
 		<td> Titre </td>
-		<td> PDF </td>
+		<td> Format </td>
 		<td> Événement </td>
 		<td> Date </td>
 	</tr>	
 	{% for presentation in site.data.geant4_selected_presentations %}
 		<tr>
             <td> {{ presentation.title }} </td>
-
-                {% if presentation.pdf == "yes" %}
-                    <td> <a href="{{ page.p_baseurl }}/{{presentation.filename}}.pdf"  target="_blank"> PDF </a> </td>
-                {% elsif presentation.pdf == "no_animation" %}
-                    <td> <a href="{{ page.p_baseurl }}/no_pdf_animation.pdf"           target="_blank"> PDF </a> </td>
-                 {% else %}
-                    <td></td>
-                {% endif %}
-
-                 {% if presentation.occasion_url == "NA" %}
+            <td>{% include presentation-formats.html presentation=presentation %}</td>
+                {% if presentation.occasion_url == "NA" %}
                     <td>{{presentation.occasion}} </td>
                 {% else %}
                      <td> <a href="{{ presentation.occasion_url }}"  target="_blank"> {{presentation.occasion}} </a> </td>
@@ -197,29 +163,20 @@ Toutes les présentations Geant4 sont répertoriées dans [Exposés et tutoriels
 
 # GEMC
 
-Exposés choisis sur GEMC, les simulations CLAS12 et les flux de travail de simulation pilotés par des bases de données.
+Exposés sélectionnés sur GEMC, les simulations CLAS12 et les flux de travail de simulation pilotés par des bases de données.
 
 <table class="alternate">
 	<tr>
 		<td> Titre </td>
-		<td> PDF </td>
+		<td> Format </td>
 		<td> Événement </td>
 		<td> Date </td>
 	</tr>	
 	{% for presentation in site.data.gemc_selected_presentations %}
 		<tr>
             <td> {{ presentation.title }} </td>
-
-                {% if presentation.pdf == "yes" %}
-                    <td> <a href="{{ page.p_baseurl }}/{{presentation.filename}}.pdf"  target="_blank"> PDF </a> </td>
-                {% elsif presentation.pdf == "no_animation" %}
-                    <td> <a href="{{ page.p_baseurl }}/no_pdf_animation.pdf"           target="_blank"> PDF </a> </td>
-                 {% else %}
-                    <td></td>
-                {% endif %}
-
-
-                 {% if presentation.occasion_url == "NA" %}
+            <td>{% include presentation-formats.html presentation=presentation %}</td>
+                {% if presentation.occasion_url == "NA" %}
                     <td>{{presentation.occasion}} </td>
                 {% else %}
                      <td> <a href="{{ presentation.occasion_url }}"  target="_blank"> {{presentation.occasion}} </a> </td>
@@ -243,23 +200,15 @@ Présentations sur les flux de travail de simulation CLAS12 et les ressources de
 <table class="alternate">
 	<tr>
 		<td> Titre </td>
-		<td> PDF </td>
+		<td> Format </td>
 		<td> Événement </td>
 		<td> Date </td>
 	</tr>	
-	{% for presentation in site.data.osg_presentations %}
+	{% for presentation in site.data.osg_selected_presentations %}
 		<tr>
             <td> {{ presentation.title }} </td>
-
-                {% if presentation.pdf == "yes" %}
-                    <td> <a href="{{ page.p_baseurl }}/{{presentation.filename}}.pdf"  target="_blank"> PDF </a> </td>
-                {% elsif presentation.pdf == "no_animation" %}
-                    <td> <a href="{{ page.p_baseurl }}/no_pdf_animation.pdf"           target="_blank"> PDF </a> </td>
-                 {% else %}
-                    <td></td>
-                {% endif %}
-
-                 {% if presentation.occasion_url == "NA" %}
+            <td>{% include presentation-formats.html presentation=presentation %}</td>
+                {% if presentation.occasion_url == "NA" %}
                     <td>{{presentation.occasion}} </td>
                 {% else %}
  					<td> <a href="{{ presentation.occasion_url }}"  target="_blank"> {{presentation.occasion}} </a> </td>
@@ -272,12 +221,14 @@ Présentations sur les flux de travail de simulation CLAS12 et les ressources de
 
 </table>
 
+Toutes les présentations OSG sont répertoriées dans [Exposés et présentations OSG](/home/showcase/osg).
+
 
 <br/><br/>
 
-# Notes techniques CLAS/CLAS12 choisies
+# Notes techniques CLAS/CLAS12 sélectionnées
 
-Notes techniques choisies pour les travaux sur les détecteurs et la simulation de CLAS et CLAS12.
+Notes techniques sélectionnées pour les travaux sur les détecteurs et la simulation de CLAS et de CLAS12.
 
 <table class="alternate">
 	<tr>

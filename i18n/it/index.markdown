@@ -106,20 +106,20 @@ width="170"
 ## Chi sono
 
 Sono Maurizio (Mauri) Ungaro, Staff Scientist nella [Hall-B](https://www.jlab.org/physics/hall-b)
-del [Jefferson Lab](https://www.jlab.org). Mi occupo di fisica nucleare, sistemi di rivelazione e software di simulazione.
+al [Jefferson Lab](https://www.jlab.org). Mi occupo di fisica nucleare, sistemi di rivelatori e software di simulazione.
 
-Il mio lavoro attuale comprende simulazioni basate su Geant4 con GEMC, flussi di produzione CLAS12 sulla
-Open Science Grid e attività di gestione, calibrazione e studio delle prestazioni del CLAS12 Low Threshold
-Cherenkov Counter. La mia ricerca esplora la struttura del nucleone via elettroproduzione di mesoni.
+Il mio lavoro attuale comprende simulazioni basate su Geant4 con GEMC, flussi di produzione CLAS12
+sull'Open Science Grid e attività di gestione operativa, calibrazione e studio delle prestazioni
+del Low Threshold Cherenkov Counter di CLAS12. La mia ricerca esplora la struttura del nucleone via elettroproduzione di mesoni.
 
-Qui puoi trovare software, presentazioni, note tecniche ed esempi pratici per collaboratori e studenti.
+Qui trovi software, presentazioni, note tecniche ed esempi pratici per collaboratori e studenti.
 
-Nel tempo libero sto imparando a giocare a hockey e mi diverto a guardare mio figlio pattinare molto più veloce di me.
+Nel tempo libero sto imparando a giocare a hockey e mi diverto a vedere mio figlio pattinare molto più veloce di me.
 
 <table class="zebra compact-table">
   <tr>
-    <th>Collegamenti principali</th>
-    <td><a href="/home/profile/">Profilo</a></td>
+    <th>Link principali</th>
+    <td><a href="#biography">Biografia &amp; documenti</a></td>
     <td><a href="https://gemc.github.io/home/">GEMC</a></td>
     <td><a href="/home/showcase/">Ricerca e presentazioni</a></td>
     <td><a href="/home/mynotes/">Note</a></td>
@@ -127,7 +127,7 @@ Nel tempo libero sto imparando a giocare a hockey e mi diverto a guardare mio fi
 </table>
 
 Per collaborazioni o assistenza con le simulazioni e le attività sui rivelatori, [scrivimi](mailto:ungaro@jlab.org).
-Puoi anche trovare le mie pubblicazioni e il mio codice tramite i profili qui sotto.
+Puoi trovare anche le mie pubblicazioni e il mio codice tramite i profili qui sotto.
 <br/>
 <br/>
 
@@ -159,11 +159,11 @@ Puoi anche trovare le mie pubblicazioni e il mio codice tramite i profili qui so
 
 <br/><br/>
 
-## Ultime novità e lavori in arrivo
+## Ultime notizie e lavori in programma
 
 <table class="alternate">
   <thead>
-    <tr><th scope="col">Novità</th><th scope="col">Data / Stato</th></tr>
+    <tr><th scope="col">Notizie</th><th scope="col">Data / Stato</th></tr>
   </thead>
   <tbody>
     {% for news in site.data.news %}
@@ -179,9 +179,9 @@ Puoi anche trovare le mie pubblicazioni e il mio codice tramite i profili qui so
   </tbody>
 </table>
 
-La nota CLAS12 di prossima pubblicazione descrive il framework simGrid OSG, con diagrammi della sua architettura
-e dei flussi di lavoro dei job. Finché la nota non sarà disponibile,
-il collegamento nelle novità rimanda alla [panoramica su CLAS12 su OSG]({{ '/osg/osg' | relative_url }}).
+La nota CLAS12 di prossima pubblicazione descrive il framework simGrid OSG, con diagrammi dell'architettura
+e dei flussi di esecuzione dei job. Finché la nota non sarà disponibile,
+il link della notizia rimanda alla [panoramica di CLAS12 su OSG]({{ '/osg/osg' | relative_url }}).
 
 <br/>
 
@@ -189,32 +189,79 @@ il collegamento nelle novità rimanda alla [panoramica su CLAS12 su OSG]({{ '/os
 
 | Se stai cercando...                           | Inizia da                                                |
 |:---------------------------------------------|:---------------------------------------------------------|
-| Biografia, CV, curriculum o collegamenti professionali | [Profilo](/home/profile/)                         |
-| Esempi e tutorial su Geant4 o supporto JLab    | [Geant4 al JLab](https://jeffersonlab.github.io/g4home/) |
-| Flussi di lavoro di simulazione GEMC          | [GEMC](https://gemc.github.io/home/)                     |
+| Biografia, CV, curriculum sintetico o link professionali | [Biografia e documenti](#biography-and-documents) |
+| Esempi Geant4, tutorial o supporto al JLab     | [Geant4 al JLab](https://jeffersonlab.github.io/g4home/) |
+| Flussi di lavoro per le simulazioni GEMC      | [GEMC](https://gemc.github.io/home/)                     |
 | Release delle simulazioni CLAS12              | [Simulazioni CLAS12](https://github.com/gemc/clas12Tags) |
-| Produzione distribuita di simulazioni         | [CLAS12 su OSG](/home/osg/osg)                           |
-| Presentazioni di ricerca, articoli e note tecniche | [Ricerca e presentazioni](/home/showcase/)           |
+| Produzione distribuita delle simulazioni      | [CLAS12 su OSG](/home/osg/osg)                           |
+| Presentazioni di ricerca, articoli e note tecniche | [Ricerca e presentazioni](/home/showcase/)          |
 | Note pratiche di informatica                  | [Note](/home/mynotes/)                                  |
 
 <br/><br/>
 
 ## Di cosa mi occupo
 
-- **Fisica nucleare:** struttura del nucleone, analisi nella regione delle risonanze e transizione tra
-  descrizioni adroniche e partoniche, inclusa la [transizione N → Δ (1232)](/home/meson/pi0_delta/pi0_delta)
-  e l'[elettroproduzione di mesoni a Q<sup>2</sup> elevato](/home/meson/pi0_resonance/pi0_resonance).
-- **Sistemi di rivelazione:** gestione, manutenzione, calibrazione e studi delle prestazioni del
-  [CLAS12 Low Threshold Cherenkov Counter](/home/ltcc/ltcc).
-- **Software di simulazione:** sviluppo di [GEMC e GEMC3](https://gemc.github.io/home/),
-  [simulazioni CLAS12](https://github.com/gemc/clas12Tags) e
-  [flussi di lavoro di produzione su Open Science Grid](/home/osg/osg).
+- **Fisica nucleare:** struttura del nucleone, analisi nella regione delle risonanze e transizione tra descrizioni
+  adroniche e partoniche attraverso l'[elettroproduzione di singoli mesoni](/home/meson/meson), inclusa
+  la [transizione N → Δ (1232)](/home/meson/pi0_delta/pi0_delta)
+  e l'[elettroproduzione di mesoni ad alto Q<sup>2</sup>](/home/meson/pi0_resonance/pi0_resonance).
+- **Sistemi di rivelatori:** gestione operativa, manutenzione, calibrazione e studi delle prestazioni del
+  [Low Threshold Cherenkov Counter di CLAS12](/home/ltcc/ltcc), inclusa la discriminazione pione/kaone nella Hall-B.
+- **Software di simulazione:** sviluppo di [GEMC e GEMC3](https://gemc.github.io/home/), un framework
+  Geant4 basato su database con un flusso di lavoro pensato per Python, per studi sui rivelatori e sul
+  trasporto della radiazione; [release di geometria e simulazione CLAS12](https://github.com/gemc/clas12Tags)
+  contrassegnate da tag, flussi di lavoro di digitalizzazione e strumenti per la geometria.
+- **Calcolo distribuito:** [produzione CLAS12 sull'Open Science Grid](/home/osg/osg), con strumenti di invio
+  via web e in batch e flussi di lavoro HTCondor per eseguire simulazioni su risorse distribuite, e
+  studi preliminari sull'uso di risorse HPC assegnate presso centri come NERSC a integrazione della produzione OSG.
 - **Calcolo scientifico e supporto:** [Geant4 al JLab](https://jeffersonlab.github.io/g4home/),
-  flussi di lavoro di simulazione riproducibili, tutorial, esempi e documentazione rivolta agli utenti.
+  flussi di lavoro di simulazione riproducibili, tutorial, esempi e documentazione per gli utenti.
 
 <br/>
 
-## Presentazioni e note recenti e in arrivo
+## Biografia
+
+Maurizio Ungaro è Staff Scientist nella [Hall-B](https://www.jlab.org/physics/hall-b)
+al [Jefferson Lab](https://www.jlab.org). Il suo lavoro collega l'analisi di fisica nucleare, i sistemi
+di rivelatori e l'infrastruttura di simulazione. Sviluppa e supporta flussi di simulazione basati su Geant4,
+[GEMC e GEMC3](https://gemc.github.io/home/), strumenti Python tramite
+[pygemc](https://github.com/gemc/pygemc) e [release delle simulazioni CLAS12](https://github.com/gemc/clas12Tags).
+Il suo lavoro recente comprende la riparazione e l'ottimizzazione di mesh CAD, benchmark riproducibili di
+geometria e tracciamento, visualizzazione interattiva con integrazione Geant4 XR, strumenti multilingue
+e ambienti di compilazione portabili. Cura inoltre i [flussi di produzione simGrid](/home/osg/osg)
+sull'Open Science Grid e scrive documentazione tecnica per gli utenti.
+
+Il suo lavoro sui rivelatori comprende il [Low Threshold Cherenkov Counter](/home/ltcc/ltcc) di CLAS12, con
+responsabilità nella gestione operativa, nella manutenzione, nella calibrazione e nello studio delle prestazioni.
+La sua ricerca si concentra sulla struttura del nucleone, sull'elettroproduzione di mesoni, sulle analisi
+nella regione delle risonanze e sulla transizione tra gradi di libertà adronici e partonici.
+
+Le attività precedenti e quelle svolte in collaborazione comprendono esperimenti in Giappone nell'ambito della
+[collaborazione LEPS/SPring-8](https://www.spring8.or.jp/en/) e la partecipazione a
+[Heavy Photon Search](https://www.jlab.org/physics/hall-b/other), una collaborazione per la ricerca del settore oscuro
+al Jefferson Lab.
+
+<br/>
+
+## Documenti
+
+- [CV scientifico]({{ '/assets/bio/mauri/mauri_cv.pdf' | relative_url }}): resoconto completo del percorso accademico
+  e delle attività di ricerca, sviluppo software e lavoro sui rivelatori.
+- [Curriculum sintetico]({{ '/assets/bio/mauri/mauri_resume.pdf' | relative_url }}): un documento più breve per
+  collaborazioni, candidature e ruoli tecnici.
+- [Scheda biografica]({{ '/assets/bio/mauri/mauri_bio.pdf' | relative_url }}): biografie in versione breve, media ed estesa
+  per programmi, siti web e profili.
+- [Pubblicazioni]({{ '/publications/' | relative_url }}): un elenco di pubblicazioni ricavato da INSPIRE con
+  indicazione dei lavori a primo autore.
+- Candidatura al dottorato: [Proposta](https://userweb.jlab.org/~ungaro/pubs/candidacy/proposal/candidacy.pdf),
+  tesi (in arrivo).
+
+I profili professionali e i link di contatto sono disponibili [nella parte iniziale di questa pagina](#about-me).
+Esperienza e formazione sono elencate [più in basso](#experience-and-education).
+
+<br/>
+
+## Presentazioni e note recenti e in programma
 
 <br/>
 
@@ -222,28 +269,16 @@ il collegamento nelle novità rimanda alla [panoramica su CLAS12 su OSG]({{ '/os
 
 	<tr>
 		<th scope="col">Titolo</th>
-		<th scope="col">PDF</th>
-		<th scope="col">Evento</th>
+		<th scope="col">Formato</th>
+		<th scope="col">Occasione</th>
 		<th scope="col">Data</th>
 	</tr>	
 
 	{% for presentation in site.data.recent_and_upcoming_presentations limit: 6 %}
 		<tr>
             <td> {{ presentation.title }} </td>
-
-                {% if presentation.pdf == "yes" %}
-                    <td>
-                      <a href="{{ page.p_baseurl }}{{ presentation.filename }}.pdf" target="_blank">PDF</a>
-                    </td>
-                {% elsif presentation.pdf == "no_animation" %}
-                    <td>
-                      <a href="{{ page.p_baseurl }}no_pdf_animation.pdf" target="_blank">PDF</a>
-                    </td>
-                 {% else %}
-                    <td>  </td>
-                {% endif %}
-
-                 {% if presentation.occasion_url == "NA" %}
+            <td>{% include presentation-formats.html presentation=presentation %}</td>
+                {% if presentation.occasion_url == "NA" %}
                     <td>{{presentation.occasion}} </td>
                 {% else %}
                      <td> <a href="{{ presentation.occasion_url }}"  target="_blank"> {{presentation.occasion}} </a> </td>
@@ -264,9 +299,9 @@ Altre presentazioni, articoli e note sono elencati in [Ricerca e presentazioni](
 
 | Area                           | Strumenti ed esperienza                                                                                                       |
 |:-------------------------------|:------------------------------------------------------------------------------------------------------------------------------|
-| Simulazione e analisi          | Geant4, GEMC, simulazioni CLAS12, ROOT, geometria dei rivelatori, generazione di eventi, flussi di lavoro di digitizzazione |
+| Simulazione e analisi           | Geant4, GEMC, simulazioni CLAS12, ROOT, geometria dei rivelatori, generazione di eventi, flussi di lavoro di digitalizzazione |
 | Programmazione e infrastruttura | C++, Python, scripting di shell, Git, GitHub, integrazione continua, Docker, Environment Modules, HTCondor, Meson, CMake, SCons |
-| Comunicazione scientifica      | LaTeX, Markdown, HTML, CSS, JavaScript, Highcharts, documentazione tecnica, tutorial, presentazioni                          |
+| Comunicazione scientifica       | LaTeX, Markdown, HTML, CSS, JavaScript, Highcharts, documentazione tecnica, tutorial, presentazioni                         |
 | Lingue                         | Inglese, italiano                                                                                                             |
 
 <br/>
@@ -312,16 +347,16 @@ Altre presentazioni, articoli e note sono elencati in [Ricerca e presentazioni](
 			<img src="/home/assets/images/home/quote1.png" alt="Quote" height="500px" width="90%"/><br/><br/><br/>
     	</li>
     	<li data-thumb="/home/assets/images/empty.png">
-			<a href="/home/software/charts">Visualizzatore di grafici da dati CSV<br/><img src="/home/assets/images/software/charts_big.png" alt="Chart CSV displayer screenshot" height="500px" width="90%"/></a>
+			<a href="/home/software/charts">Visualizzatore di grafici da file CSV<br/><img src="/home/assets/images/software/charts_big.png" alt="Chart CSV displayer screenshot" height="500px" width="90%"/></a>
     	</li>
     	<li data-thumb="/home/assets/images/empty.png">
 			<a href="/home/meson/pi0_delta/pi0_delta">Transizione N → Δ(1232) <br/><img src="/home/assets/images/pi0/pi0_delta_results.png" alt="N to Delta transition results" height="500px" width="90%"/></a>
     	</li>
     	<li data-thumb="/home/assets/images/empty.png">
-			<a href="/home/wfd/">Pianificatore di pasti What's For Dinner<br/><img src="/home/assets/images/home/wfd.png" alt="What's For Dinner meal planner screenshot" height="500px" width="90%"/></a>
+			<a href="/home/wfd/">Pianificatore dei pasti What's For Dinner<br/><img src="/home/assets/images/home/wfd.png" alt="What's For Dinner meal planner screenshot" height="500px" width="90%"/></a>
     	</li>
     	<li data-thumb="/home/assets/images/empty.png">
-			<a href="https://gemc.github.io/home/">Home page di GEMC<br/><img src="/home/assets/images/home/gemc_home.png" alt="GEMC home page screenshot" height="500px" width="90%"/></a>
+			<a href="https://gemc.github.io/home/">Pagina iniziale di GEMC<br/><img src="/home/assets/images/home/gemc_home.png" alt="GEMC home page screenshot" height="500px" width="90%"/></a>
     	</li>
     	<li data-thumb="/home/assets/images/empty.png">
 			<a href="https://gemc.jlab.org/web_interface/index.php">Interfaccia web per le simulazioni GEMC<br/><img src="/home/assets/images/home/osg.png" alt="GEMC simulation web interface screenshot" height="500px" width="90%"/></a>
@@ -335,7 +370,7 @@ Altre presentazioni, articoli e note sono elencati in [Ricerca e presentazioni](
 
 {:.zebra}
 
-| Pubblicazione della home page | [![CI][CI-badge]][CI]  |
+| Pubblicazione della pagina iniziale | [![CI][CI-badge]][CI]  |
 
 
 [CI]: https://github.com/maureeungaro/home/actions/workflows/jekyll.yml

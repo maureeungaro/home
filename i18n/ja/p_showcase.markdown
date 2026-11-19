@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "研究と講演"
+title: "ショーケース"
 description: Selected papers, talks, tutorials, and technical notes on Geant4, GEMC, CLAS12 simulations, detector work, and nucleon-structure research.
 permalink: /showcase/
 p_baseurl: "https://userweb.jlab.org/~ungaro/slides/"
@@ -13,12 +13,12 @@ human_reviewed: false
 
 # 最近の講演とノート
 
-Geant4、GEMC、CLAS12 シミュレーション、検出器研究に関する最近のセミナー、チュートリアル、技術ノート、共同研究の最新情報。
+Geant4、GEMC、CLAS12シミュレーション、検出器研究に関する最近のセミナー、チュートリアル、技術ノート、共同研究の最新情報。
 
 <table class="alternate">
 	<tr>
 		<td> タイトル </td>
-		<td> PDF </td>
+		<td> 形式 </td>
 		<td> 発表の場 </td>
 		<td> 日付 </td>
 	</tr>
@@ -26,16 +26,8 @@ Geant4、GEMC、CLAS12 シミュレーション、検出器研究に関する最
 	{% for presentation in site.data.recent_and_upcoming_presentations %}
 		<tr>
             <td> {{ presentation.title }} </td>
-
-                {% if presentation.pdf == "yes" %}
-                    <td> <a href="{{ page.p_baseurl }}/{{presentation.filename}}.pdf"  target="_blank"> PDF </a> </td>
-                {% elsif presentation.pdf == "no_animation" %}
-                    <td> <a href="{{ page.p_baseurl }}/no_pdf_animation.pdf"           target="_blank"> PDF </a> </td>
-                 {% else %}
-                    <td></td>
-                {% endif %}
-
-                 {% if presentation.occasion_url == "NA" %}
+            <td>{% include presentation-formats.html presentation=presentation %}</td>
+                {% if presentation.occasion_url == "NA" %}
                     <td>{{presentation.occasion}} </td>
                 {% else %}
                      <td> <a href="{{ presentation.occasion_url }}"  target="_blank"> {{presentation.occasion}} </a> </td>
@@ -49,15 +41,15 @@ Geant4、GEMC、CLAS12 シミュレーション、検出器研究に関する最
 </table>
 <br/><br/>
 
-# 主な論文
+# 主要論文
 
-私のシミュレーション、検出器、meson の電気生成に関する研究に関連する代表的な論文。
+シミュレーション、検出器、電子散乱による中間子生成に関する私の研究に関連する代表的な論文。
 
 <table class="alternate">
 	<tr>
 		<td> タイトル </td>
 		<td> PDF </td>
-		<td> 学術誌 </td>
+		<td> 掲載誌 </td>
 	</tr>
 	{% for paper in site.data.selected_papers %}
 		<tr>
@@ -69,35 +61,26 @@ Geant4、GEMC、CLAS12 シミュレーション、検出器研究に関する最
 </table>
 
 
-すべての研究論文は [Maurizio Ungaro の INSPIRE プロフィール](https://inspirehep.net/authors/1322331){:target="_blank"} に掲載されています。
+すべての研究論文は [Maurizio UngaroのINSPIREプロフィール](https://inspirehep.net/authors/1322331){:target="_blank"} に掲載されています。
 
 <br/><br/>
 
-# Meson の電気生成に関する講演
+# 物理学の発表
 
-主な講演:
+主な発表：
 
 <table class="alternate">
 	<tr>
 		<td> タイトル </td>
-		<td> PDF </td>
+		<td> 形式 </td>
 		<td> 発表の場 </td>
 		<td> 日付 </td>
 	</tr>
-	{% for presentation in site.data.meson_selected_presentations %}
+	{% for presentation in site.data.physics_selected_presentations %}
 		<tr>
             <td> {{ presentation.title }} </td>
-
-                {% if presentation.pdf == "yes" %}
-                    <td> <a href="{{ page.p_baseurl }}/{{presentation.filename}}.pdf" target="_blank"> PDF </a> </td>
-                {% elsif presentation.pdf == "no_animation" %}
-                    <td> <a href="{{ page.p_baseurl }}/no_pdf_animation.pdf"          target="_blank"> PDF </a> </td>
-                {% else %}
-                    <td></td>
-                {% endif %}
-
-
-                 {% if presentation.occasion_url == "NA" %}
+            <td>{% include presentation-formats.html presentation=presentation %}</td>
+                {% if presentation.occasion_url == "NA" %}
                     <td>{{presentation.occasion}} </td>
                 {% else %}
                      <td> <a href="{{ presentation.occasion_url }}"  target="_blank"> {{presentation.occasion}} </a> </td>
@@ -110,35 +93,26 @@ Geant4、GEMC、CLAS12 シミュレーション、検出器研究に関する最
 
 </table>
 
-meson の電気生成に関するすべての講演は [Meson の電気生成に関する講演](/home/showcase/meson) に掲載されています。
+すべての物理学の発表は [物理学の講演とプレゼンテーション](/home/showcase/physics) に掲載されています。
 
 <br/><br/>
 
-# 低閾値チェレンコフカウンター (LTCC)
+# 低閾値チェレンコフカウンター（LTCC）
 
-LTCC の運用、較正、検出器性能に関する主な講演。
+LTCCの運用、較正、検出器性能に関する主な講演。
 
 <table class="alternate">
 	<tr>
 		<td> タイトル </td>
-		<td> PDF </td>
+		<td> 形式 </td>
 		<td> 発表の場 </td>
 		<td> 日付 </td>
 	</tr>	
 	{% for presentation in site.data.ltcc_selected_presentations %}
 		<tr>
             <td> {{ presentation.title }} </td>
-
-                {% if presentation.pdf == "yes" %}
-                    <td> <a href="{{ page.p_baseurl }}/{{presentation.filename}}.pdf"  target="_blank"> PDF </a> </td>
-                {% elsif presentation.pdf == "no_animation" %}
-                    <td> <a href="{{ page.p_baseurl }}/no_pdf_animation.pdf"           target="_blank"> PDF </a> </td>
-                 {% else %}
-                    <td></td>
-                {% endif %}
-
-
-                 {% if presentation.occasion_url == "NA" %}
+            <td>{% include presentation-formats.html presentation=presentation %}</td>
+                {% if presentation.occasion_url == "NA" %}
                     <td>{{presentation.occasion}} </td>
                 {% else %}
                      <td> <a href="{{ presentation.occasion_url }}"  target="_blank"> {{presentation.occasion}} </a> </td>
@@ -151,34 +125,26 @@ LTCC の運用、較正、検出器性能に関する主な講演。
 
 </table>
 
-LTCC に関するすべての講演は [低閾値チェレンコフカウンターに関する講演](/home/showcase/ltcc) に掲載されています。
+すべてのLTCCの発表は [低閾値チェレンコフカウンターの講演](/home/showcase/ltcc) に掲載されています。
 
 <br/><br/>
 
 # Geant4
 
-JLab および関連するワークショップでの Geant4 ユーザー向けの主なチュートリアルと講演。
+JLabおよび関連ワークショップでのGeant4ユーザー向けの主なチュートリアルと発表。
 
 <table class="alternate">
 	<tr>
 		<td> タイトル </td>
-		<td> PDF </td>
+		<td> 形式 </td>
 		<td> 発表の場 </td>
 		<td> 日付 </td>
 	</tr>	
 	{% for presentation in site.data.geant4_selected_presentations %}
 		<tr>
             <td> {{ presentation.title }} </td>
-
-                {% if presentation.pdf == "yes" %}
-                    <td> <a href="{{ page.p_baseurl }}/{{presentation.filename}}.pdf"  target="_blank"> PDF </a> </td>
-                {% elsif presentation.pdf == "no_animation" %}
-                    <td> <a href="{{ page.p_baseurl }}/no_pdf_animation.pdf"           target="_blank"> PDF </a> </td>
-                 {% else %}
-                    <td></td>
-                {% endif %}
-
-                 {% if presentation.occasion_url == "NA" %}
+            <td>{% include presentation-formats.html presentation=presentation %}</td>
+                {% if presentation.occasion_url == "NA" %}
                     <td>{{presentation.occasion}} </td>
                 {% else %}
                      <td> <a href="{{ presentation.occasion_url }}"  target="_blank"> {{presentation.occasion}} </a> </td>
@@ -191,35 +157,26 @@ JLab および関連するワークショップでの Geant4 ユーザー向け�
 
 </table>
 
-Geant4 に関するすべての講演は [Geant4 の講演とチュートリアル](/home/showcase/geant4) に掲載されています。
+すべてのGeant4の発表は [Geant4の講演とチュートリアル](/home/showcase/geant4) に掲載されています。
 
 <br/><br/>
 
 # GEMC
 
-GEMC、CLAS12 シミュレーション、データベース駆動のシミュレーションワークフローに関する主な講演。
+GEMC、CLAS12シミュレーション、データベース駆動型のシミュレーションワークフローに関する主な講演。
 
 <table class="alternate">
 	<tr>
 		<td> タイトル </td>
-		<td> PDF </td>
+		<td> 形式 </td>
 		<td> 発表の場 </td>
 		<td> 日付 </td>
 	</tr>	
 	{% for presentation in site.data.gemc_selected_presentations %}
 		<tr>
             <td> {{ presentation.title }} </td>
-
-                {% if presentation.pdf == "yes" %}
-                    <td> <a href="{{ page.p_baseurl }}/{{presentation.filename}}.pdf"  target="_blank"> PDF </a> </td>
-                {% elsif presentation.pdf == "no_animation" %}
-                    <td> <a href="{{ page.p_baseurl }}/no_pdf_animation.pdf"           target="_blank"> PDF </a> </td>
-                 {% else %}
-                    <td></td>
-                {% endif %}
-
-
-                 {% if presentation.occasion_url == "NA" %}
+            <td>{% include presentation-formats.html presentation=presentation %}</td>
+                {% if presentation.occasion_url == "NA" %}
                     <td>{{presentation.occasion}} </td>
                 {% else %}
                      <td> <a href="{{ presentation.occasion_url }}"  target="_blank"> {{presentation.occasion}} </a> </td>
@@ -232,34 +189,26 @@ GEMC、CLAS12 シミュレーション、データベース駆動のシミュレ
 
 </table>
 
-GEMC に関するすべての講演は [GEMC の講演とプレゼンテーション](/home/showcase/gemc) に掲載されています。
+すべてのGEMCの発表は [GEMCの講演とプレゼンテーション](/home/showcase/gemc) に掲載されています。
 
 <br/><br/>
 
 # Open Science Grid
 
-CLAS12 シミュレーションワークフローと分散コンピューティングリソースに関する講演。
+CLAS12シミュレーションワークフローと分散コンピューティングリソースに関する発表。
 
 <table class="alternate">
 	<tr>
 		<td> タイトル </td>
-		<td> PDF </td>
+		<td> 形式 </td>
 		<td> 発表の場 </td>
 		<td> 日付 </td>
 	</tr>	
-	{% for presentation in site.data.osg_presentations %}
+	{% for presentation in site.data.osg_selected_presentations %}
 		<tr>
             <td> {{ presentation.title }} </td>
-
-                {% if presentation.pdf == "yes" %}
-                    <td> <a href="{{ page.p_baseurl }}/{{presentation.filename}}.pdf"  target="_blank"> PDF </a> </td>
-                {% elsif presentation.pdf == "no_animation" %}
-                    <td> <a href="{{ page.p_baseurl }}/no_pdf_animation.pdf"           target="_blank"> PDF </a> </td>
-                 {% else %}
-                    <td></td>
-                {% endif %}
-
-                 {% if presentation.occasion_url == "NA" %}
+            <td>{% include presentation-formats.html presentation=presentation %}</td>
+                {% if presentation.occasion_url == "NA" %}
                     <td>{{presentation.occasion}} </td>
                 {% else %}
  					<td> <a href="{{ presentation.occasion_url }}"  target="_blank"> {{presentation.occasion}} </a> </td>
@@ -272,12 +221,14 @@ CLAS12 シミュレーションワークフローと分散コンピューティ�
 
 </table>
 
+すべてのOSGの発表は [OSGの講演とプレゼンテーション](/home/showcase/osg) に掲載されています。
+
 
 <br/><br/>
 
-# 主な CLAS/CLAS12 技術ノート
+# 主なCLAS/CLAS12技術ノート
 
-CLAS および CLAS12 の検出器とシミュレーションに関する主な技術ノート。
+CLASおよびCLAS12の検出器とシミュレーションに関する主な技術ノート。
 
 <table class="alternate">
 	<tr>
@@ -304,4 +255,4 @@ CLAS および CLAS12 の検出器とシミュレーションに関する主な�
 </table>
 
 
-CLAS および CLAS12 のすべての技術ノートは [CLAS および CLAS12 技術ノート](/home/showcase/clas_notes) に掲載されています。
+すべてのCLASおよびCLAS12技術ノートは [CLASおよびCLAS12技術ノート](/home/showcase/clas_notes) に掲載されています。

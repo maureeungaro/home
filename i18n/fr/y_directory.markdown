@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Répertoire"
+title: "Centre"
 description: Curated links and bookmarks for physics, software, computing, documentation, and frequently used resources.
 permalink: /directory/
 lang: fr

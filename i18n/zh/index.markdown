@@ -78,7 +78,7 @@ width="170"
 |                     `Staff Scientist`                      |
 |:----------------------------------------------------------:|
 |        [杰斐逊实验室](https://www.jlab.org)        |
-| [B 实验大厅](https://www.jlab.org/physics/hall-b) |
+| [B 实验厅](https://www.jlab.org/physics/hall-b) |
 
 [gscholar-img]: {{ gscholar_img }}
 [gscholar-link]: {{ gscholar_link }}
@@ -106,28 +106,28 @@ width="170"
 ## 关于我
 
 我是 Maurizio（Mauri）Ungaro，在[杰斐逊实验室](https://www.jlab.org)的
-[B 实验大厅](https://www.jlab.org/physics/hall-b)担任专职研究员。我的工作涉及核物理、探测器系统和仿真软件。
+[B 实验厅](https://www.jlab.org/physics/hall-b)担任研究员。我从事核物理、探测器系统和仿真软件方面的工作。
 
-我目前的工作包括使用 GEMC 开展基于 Geant4 的仿真、在 Open Science Grid 上运行
-CLAS12 批量仿真工作流，以及开展 CLAS12 低阈值切伦科夫计数器的运行、
-标定和性能研究。我通过介子电产生研究核子结构。
+我目前的工作包括使用 GEMC 开展基于 Geant4 的仿真、在开放科学网格（Open Science Grid）上开展
+CLAS12 仿真生产工作流，以及 CLAS12 低阈值切伦科夫计数器的运行、刻度和性能研究。
+我的研究通过介子电致产生探索核子结构。
 
-在这里，你可以找到面向合作者和学生的软件、报告、技术笔记和实用示例。
+在这里，你可以找到面向合作者和学生的软件、报告、技术说明和实用示例。
 
-闲暇时，我正在学习打冰球，也很享受看着自己的孩子滑得比我快得多的乐趣。
+闲暇时，我正在学习打冰球，也很享受看着孩子滑得比我快得多的乐趣。
 
 <table class="zebra compact-table">
   <tr>
     <th>主要链接</th>
-    <td><a href="/home/profile/">个人简介</a></td>
+    <td><a href="#biography">个人简介与文档</a></td>
     <td><a href="https://gemc.github.io/home/">GEMC</a></td>
     <td><a href="/home/showcase/">研究与报告</a></td>
     <td><a href="/home/mynotes/">笔记</a></td>
   </tr>
 </table>
 
-如需合作，或在仿真与探测器工作方面寻求帮助，欢迎[给我发邮件](mailto:ungaro@jlab.org)。
-你也可以通过下方的各类个人主页找到我的出版物和代码。
+如需合作，或在仿真和探测器工作方面寻求帮助，请[给我发邮件](mailto:ungaro@jlab.org)。
+你也可以通过下方的个人资料页找到我的出版物和代码。
 <br/>
 <br/>
 
@@ -140,7 +140,7 @@ CLAS12 批量仿真工作流，以及开展 CLAS12 低阈值切伦科夫计数�
 
 <table class="small-icons">
   <tr>
-    <td><a href="{{ gscholar_link }}"><img src="{{ gscholar_img }}" alt="Google Scholar"></a><br/><a href="{{ gscholar_link }}">谷歌学术</a></td>
+    <td><a href="{{ gscholar_link }}"><img src="{{ gscholar_img }}" alt="Google Scholar"></a><br/><a href="{{ gscholar_link }}">Google Scholar</a></td>
     <td><a href="{{ inspire_link }}"><img src="{{ inspire_img }}" alt="INSPIRE"></a><br/><a href="{{ inspire_link }}">INSPIRE</a></td>
     <td>
       <a href="{{ scopus_link }}"><img src="{{ scopus_img }}" alt="Scopus"></a><br/>
@@ -179,42 +179,89 @@ CLAS12 批量仿真工作流，以及开展 CLAS12 低阈值切伦科夫计数�
   </tbody>
 </table>
 
-即将发布的 CLAS12 技术说明将介绍 simGrid OSG 框架，并附有其架构
-和作业工作流的示意图。在该说明发布之前，
-相关动态链接将指向 [OSG 上的 CLAS12 概览]({{ '/osg/osg' | relative_url }})。
+即将发布的 CLAS12 技术说明将介绍 simGrid OSG 框架，并配有架构
+和作业工作流示意图。在该说明发布之前，
+动态链接将指向 [OSG 上的 CLAS12 概览]({{ '/osg/osg' | relative_url }})。
 
 <br/>
 
 ## 从这里开始
 
-| 如果你想找的是……                            | 请从这里开始                                             |
+| 如果你想找的是……                            | 从这里开始                                               |
 |:---------------------------------------------|:---------------------------------------------------------|
-| 个人传记、学术履历、简历或职业相关链接       | [个人简介](/home/profile/)                                |
-| Geant4 示例、教程或 JLab 支持                | [JLab 的 Geant4](https://jeffersonlab.github.io/g4home/) |
-| GEMC 仿真工作流                              | [GEMC](https://gemc.github.io/home/)                     |
-| CLAS12 仿真发行版                            | [CLAS12 仿真](https://github.com/gemc/clas12Tags) |
-| 分布式批量仿真                              | [OSG 上的 CLAS12](/home/osg/osg)                           |
-| 研究报告、论文与技术笔记                     | [研究与报告](/home/showcase/)                      |
-| 实用计算笔记                                | [笔记](/home/mynotes/)                                  |
+| 个人简介、学术履历、简历或职业资料链接       | [个人简介与文档](#biography-and-documents)               |
+| Geant4 示例、教程或 JLab 支持                 | [JLab 的 Geant4 资源](https://jeffersonlab.github.io/g4home/) |
+| GEMC 仿真工作流                               | [GEMC](https://gemc.github.io/home/)                     |
+| CLAS12 仿真发布版                             | [CLAS12 仿真](https://github.com/gemc/clas12Tags)         |
+| 分布式仿真生产                               | [OSG 上的 CLAS12](/home/osg/osg)                         |
+| 研究报告、论文和技术说明                     | [研究与报告](/home/showcase/)                            |
+| 实用计算笔记                                 | [笔记](/home/mynotes/)                                   |
 
 <br/><br/>
 
 ## 我的工作内容
 
-- **核物理：** 核子结构、共振区分析，以及强子描述与部分子描述之间的过渡，包括
+- **核物理：** 通过[单介子电致产生](/home/meson/meson)研究核子结构、开展共振区分析，并探索强子描述
+  与部分子描述之间的过渡，包括
   [N → Δ (1232) 跃迁](/home/meson/pi0_delta/pi0_delta)
-  和[高 Q<sup>2</sup> 下的介子电产生](/home/meson/pi0_resonance/pi0_resonance)。
-- **探测器系统：** 运行、维护、标定
-  [CLAS12 低阈值切伦科夫计数器](/home/ltcc/ltcc)，并开展其性能研究。
-- **仿真软件：** 开发 [GEMC 和 GEMC3](https://gemc.github.io/home/)、
-  [CLAS12 仿真](https://github.com/gemc/clas12Tags)以及
-  [Open Science Grid 批量仿真工作流](/home/osg/osg)。
-- **科学计算与支持：** [JLab 的 Geant4](https://jeffersonlab.github.io/g4home/)、
-  可复现的仿真工作流、教程、示例和面向用户的文档。
+  和[高 Q<sup>2</sup> 下的介子电致产生](/home/meson/pi0_resonance/pi0_resonance)。
+- **探测器系统：** [CLAS12 低阈值切伦科夫计数器](/home/ltcc/ltcc)的运行、维护、
+  刻度与性能研究，包括 B 实验厅中的 π 介子与 K 介子鉴别。
+- **仿真软件：** 开发 [GEMC 和 GEMC3](https://gemc.github.io/home/)，这是一个数据库驱动的
+  Geant4 框架，提供便于 Python 用户使用的工作流，用于探测器和辐射输运研究；
+  发布带有版本标签的 [CLAS12 几何与仿真版本](https://github.com/gemc/clas12Tags)，开发数字化
+  工作流和几何工具。
+- **分布式计算：** [开放科学网格上的 CLAS12 仿真生产](/home/osg/osg)，提供网页和
+  批量提交工具，以及用于在分布式资源上运行仿真的 HTCondor 工作流，并开展
+  初步探索，利用 NERSC 等平台的 HPC 计算资源配额补充 OSG 仿真生产。
+- **科学计算与支持：** [JLab 的 Geant4 资源](https://jeffersonlab.github.io/g4home/)、
+  可复现的仿真工作流、教程、示例以及面向用户的文档。
 
 <br/>
 
-## 近期与即将推出的报告和技术笔记
+## 个人简介
+
+Maurizio Ungaro 是[杰斐逊实验室](https://www.jlab.org) [B 实验厅](https://www.jlab.org/physics/hall-b)
+的研究员。他的工作涵盖核物理分析、探测器系统
+和仿真基础设施。他开发并支持基于 Geant4 的仿真工作流、
+[GEMC 和 GEMC3](https://gemc.github.io/home/)、通过
+[pygemc](https://github.com/gemc/pygemc) 提供的 Python 工具，以及 [CLAS12 仿真发布版](https://github.com/gemc/clas12Tags)。
+他近期的工作包括 CAD 网格修复与优化、可复现的几何与径迹追踪基准测试、
+集成 Geant4 XR 的交互式可视化、多语言工具，以及可移植的构建环境。
+他还在开放科学网格上维护 [simGrid 仿真生产工作流](/home/osg/osg)，并为用户撰写
+技术文档。
+
+他的探测器工作涉及 CLAS12 的[低阈值切伦科夫计数器](/home/ltcc/ltcc)，
+职责涵盖运行、维护、刻度和探测器性能研究。他的研究聚焦于
+核子结构、介子电致产生、共振区分析，以及强子自由度与部分子自由度
+之间的过渡。
+
+他早期及合作开展的工作包括通过
+[LEPS/SPring-8 合作组](https://www.spring8.or.jp/en/)在日本开展实验，以及参与
+[Heavy Photon Search](https://www.jlab.org/physics/hall-b/other)，这是杰斐逊实验室的一个暗扇区搜寻
+合作项目。
+
+<br/>
+
+## 文档
+
+- [学术履历]({{ '/assets/bio/mauri/mauri_cv.pdf' | relative_url }})：完整的学术、研究、软件
+  和探测器工作经历。
+- [简历]({{ '/assets/bio/mauri/mauri_resume.pdf' | relative_url }})：用于
+  合作、申请和技术岗位的简短文档。
+- [个人简介资料]({{ '/assets/bio/mauri/mauri_bio.pdf' | relative_url }})：用于活动介绍、
+  网站和个人资料页的短、中、长三种版本的个人简介。
+- [出版物]({{ '/publications/' | relative_url }})：源自 INSPIRE 的出版物列表，
+  按是否为第一作者分类。
+- 博士候选资格：[研究计划书](https://userweb.jlab.org/~ungaro/pubs/candidacy/proposal/candidacy.pdf)，
+  学位论文（即将发布）。
+
+职业资料页和联系链接见[本页顶部附近](#about-me)。
+工作经历和教育背景列于[下方](#experience-and-education)。
+
+<br/>
+
+## 近期及即将发布的报告与笔记
 
 <br/>
 
@@ -222,28 +269,16 @@ CLAS12 批量仿真工作流，以及开展 CLAS12 低阈值切伦科夫计数�
 
 	<tr>
 		<th scope="col">标题</th>
-		<th scope="col">PDF</th>
-		<th scope="col">场合</th>
+		<th scope="col">形式</th>
+		<th scope="col">活动</th>
 		<th scope="col">日期</th>
 	</tr>	
 
 	{% for presentation in site.data.recent_and_upcoming_presentations limit: 6 %}
 		<tr>
             <td> {{ presentation.title }} </td>
-
-                {% if presentation.pdf == "yes" %}
-                    <td>
-                      <a href="{{ page.p_baseurl }}{{ presentation.filename }}.pdf" target="_blank">PDF</a>
-                    </td>
-                {% elsif presentation.pdf == "no_animation" %}
-                    <td>
-                      <a href="{{ page.p_baseurl }}no_pdf_animation.pdf" target="_blank">PDF</a>
-                    </td>
-                 {% else %}
-                    <td>  </td>
-                {% endif %}
-
-                 {% if presentation.occasion_url == "NA" %}
+            <td>{% include presentation-formats.html presentation=presentation %}</td>
+                {% if presentation.occasion_url == "NA" %}
                     <td>{{presentation.occasion}} </td>
                 {% else %}
                      <td> <a href="{{ presentation.occasion_url }}"  target="_blank"> {{presentation.occasion}} </a> </td>
@@ -256,18 +291,18 @@ CLAS12 批量仿真工作流，以及开展 CLAS12 低阈值切伦科夫计数�
 
 </table>
 
-更多报告、论文和技术笔记请见[研究与报告](/home/showcase/)。
+更多报告、论文和笔记列于[研究与报告](/home/showcase/)。
 
 <br/>
 
 ## 技术技能
 
-| 领域                           | 工具与经验                                                                                                          |
+| 领域                           | 工具与经验                                                                                                                      |
 |:-------------------------------|:------------------------------------------------------------------------------------------------------------------------------|
-| 仿真与分析                     | Geant4、GEMC、CLAS12 仿真、ROOT、探测器几何、事例生成、数字化工作流                           |
-| 编程与基础设施                 | C++、Python、shell 脚本、Git、GitHub、持续集成、Docker、Environment Modules、HTCondor、Meson、CMake、SCons |
-| 科学交流                       | LaTeX、Markdown、HTML、CSS、JavaScript、Highcharts、技术文档、教程、报告                         |
-| 语言                           | 英语、意大利语                                                                                                              |
+| 仿真与分析                     | Geant4、GEMC、CLAS12 仿真、ROOT、探测器几何、事例生成、数字化工作流                                                             |
+| 编程与基础设施                 | C++、Python、shell 脚本、Git、GitHub、持续集成、Docker、Environment Modules、HTCondor、Meson、CMake、SCons                      |
+| 科研交流                       | LaTeX、Markdown、HTML、CSS、JavaScript、Highcharts、技术文档、教程、报告                                                        |
+| 语言                           | 英语、意大利语                                                                                                                |
 
 <br/>
 
@@ -312,19 +347,19 @@ CLAS12 批量仿真工作流，以及开展 CLAS12 低阈值切伦科夫计数�
 			<img src="/home/assets/images/home/quote1.png" alt="Quote" height="500px" width="90%"/><br/><br/><br/>
     	</li>
     	<li data-thumb="/home/assets/images/empty.png">
-			<a href="/home/software/charts">CSV 图表查看器<br/><img src="/home/assets/images/software/charts_big.png" alt="Chart CSV displayer screenshot" height="500px" width="90%"/></a>
+			<a href="/home/software/charts">CSV 图表显示工具<br/><img src="/home/assets/images/software/charts_big.png" alt="Chart CSV displayer screenshot" height="500px" width="90%"/></a>
     	</li>
     	<li data-thumb="/home/assets/images/empty.png">
 			<a href="/home/meson/pi0_delta/pi0_delta">N → Δ(1232) 跃迁 <br/><img src="/home/assets/images/pi0/pi0_delta_results.png" alt="N to Delta transition results" height="500px" width="90%"/></a>
     	</li>
     	<li data-thumb="/home/assets/images/empty.png">
-			<a href="/home/wfd/">What's For Dinner 餐食规划器<br/><img src="/home/assets/images/home/wfd.png" alt="What's For Dinner meal planner screenshot" height="500px" width="90%"/></a>
+			<a href="/home/wfd/">What's For Dinner 餐食规划工具<br/><img src="/home/assets/images/home/wfd.png" alt="What's For Dinner meal planner screenshot" height="500px" width="90%"/></a>
     	</li>
     	<li data-thumb="/home/assets/images/empty.png">
 			<a href="https://gemc.github.io/home/">GEMC 主页<br/><img src="/home/assets/images/home/gemc_home.png" alt="GEMC home page screenshot" height="500px" width="90%"/></a>
     	</li>
     	<li data-thumb="/home/assets/images/empty.png">
-			<a href="https://gemc.jlab.org/web_interface/index.php">GEMC 仿真 Web 界面<br/><img src="/home/assets/images/home/osg.png" alt="GEMC simulation web interface screenshot" height="500px" width="90%"/></a>
+			<a href="https://gemc.jlab.org/web_interface/index.php">GEMC 仿真网页界面<br/><img src="/home/assets/images/home/osg.png" alt="GEMC simulation web interface screenshot" height="500px" width="90%"/></a>
     	</li>
 	</ul>
 
