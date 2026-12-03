@@ -242,6 +242,14 @@
   category: "JLab"
   link: "https://github.com/jeffersonLab/g4home"
 
+- title: "G4 Tutorial"
+  category: "JLab"
+  link: "https://jeffersonlab.github.io/geant4-tutorials/index.html"
+
+- title: "G4 Tutorial Github"
+  category: "JLab"
+  link: "https://github.com/jeffersonLab/geant4-tutorials"
+
 - title: "SciComp"
   category: "JLab"
   link: "https://jlab.servicenowservices.com/scicomp"
@@ -265,7 +273,6 @@
 - title: "Well Works"
   category: "JLab"
   link: "https://www.wellworksforyoulogin.com/"
-
 
 - title: "RadCon"
   category: "JLab"
