@@ -1,3 +1,8 @@
+- title: "Geant4 at JLab tutorials and examples updated for Geant4 11.5.0"
+  date: "December 2026"
+  image: "https://jeffersonlab.github.io/g4home/assets/images/tutorial.png"
+  link: "https://jeffersonlab.github.io/g4home/"
+
 - title: "GEMC3 0.5 released, with pygemc 0.5.0 and CLAS12 systems 0.3"
   date: "October 2026"
   image: "/home/assets/images/software/gemc3.png"
