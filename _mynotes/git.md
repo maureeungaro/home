@@ -10,13 +10,30 @@ title: "Using Git"
 # Using Git
 <hr style="height:4px;border:0;background:#4a90e2;">
 
-<br/>
+## Contents
 
+- **Setup** · [Shallow clones][clone] · [Git LFS](#git-lfs-large-file-storage)
+- **Branches** · [Manage branches](#branches) · [Copy files between branches][files]
+  · [Resolve conflicts](#conflicts)
+- **Pull requests** · [Split changes into separate PRs][split] · [Update a PR or merge request][update]
+- **History** · [View or replace history](#history) · [Undo a commit](#revert-or-undo-the-last-commit)
+- **Releases** · [Publish an immutable release][publish] · [Replace an existing tag][replace]
+- **GitHub Actions** · [Personal access tokens](#tokens-personal-access-tokens) · [Secrets](#secrets)
+  · [Trigger a workflow in another repository](#triggering-a-workflow-in-another-repository)
+
+[clone]: #clone-one-branch-or-tag-wo-history-with-submodules-wo-their-history-shallow
+[files]: #take-specific-files-from-another-branch-not-a-full-merge
+[split]: #how-to-split-several-changes-and-make-different-prs
+[update]: #modify-an-existing-pull-request-or-merge-request
+[publish]: #publish-an-immutable-release-and-move-its-major-version-tag
+[replace]: #update-a-tag--release-rewrite-an-existing-tag
+
+<br/>
 
 ## Clone one branch or tag, w/o history, with submodules w/o their history (shallow)
 
 ```shell
-git clone -b v1.2.3 --recurse-submodules --shallow-submodules --depth 1 [repo] 
+git clone -b v1.2.3 --recurse-submodules --shallow-submodules --depth 1 [repo]
 ```
 
 <br/>
@@ -49,121 +66,7 @@ git push
 Run `git lfs ls-files` to list tracked files. Tracking a pattern affects newly added files only; moving files
 already committed to regular Git into LFS requires `git lfs migrate`, which rewrites repository history.
 
-<br/>
-
-## Publish an immutable release and move its major-version tag
-
-Use two tags for a versioned GitHub Action or other project:
-
-* `v1.0.1` is the immutable release tag. Never move or reuse it.
-* `v1` is a moving compatibility tag. Users who specify `uses: owner/repository@v1` receive the latest
-  compatible `v1.x.x` release.
-
-The GitHub Release must remain attached to `v1.0.1`. Only the `v1` tag moves; there is no separate moving
-GitHub Release.
-
-#### 1) Publish the GitHub Release
-
-On the repository's GitHub page:
-
-1. Open **Releases** and select **Draft a new release**.
-2. Create (or choose) the `v1.0.1` tag. 
-3. Add the release title, notes, and any assets.
-
-
-#### 2) Create or update the major-version tag
-
-Set the immutable version and the moving major version:
-
-```shell
-version=v1.0.1
-major=v1
-```
-
-Only after the GitHub Release for `v1.0.1` is published, point `v1` at it. On the first release this creates
-`v1`; on every later release (`v1.0.2`, `v1.1.2`, ...) the same command updates `v1` to the newest immutable
-tag. Fetch the tag GitHub just created, point the local `v1` tag at the commit referenced by `$version`, then
-force-update only that tag on GitHub:
-
-```shell
-git fetch origin tag "$version"
-git tag -f "$major" "$version^{}"
-git push --force origin "refs/tags/$major"
-```
-
-The `^{}` suffix dereferences the version tag, so `v1` points directly to the release commit. Force is
-required because moving a tag is a non-fast-forward update (and is harmless the first time, when `v1` does not
-yet exist). Protect immutable tags such as `v*.*.*` with a GitHub tag ruleset, while allowing the major tags
-intended to move.
-
-<br/>
-
-## Update a tag / release (rewrite an existing tag)
-
-**Use these Variables**
-
-* `tag`: the GitHub tag name (e.g. `v1.2.3`)
-* `btag`: temporary branch name created from the tag
-* `rtag`: full tag ref path (`refs/tags/<tag>`), used for remote deletion
-
-Example: `tag=v1.2.3`
-
-```shell
-btag="b$tag"
-rtag="refs/tags/$tag"
-```
-
-#### 1) Create and switch to a temporary branch from the existing tag
-
-```shell
-git fetch origin --tags
-git switch -c "$btag" "$tag"
-```
-
-#### 2) Make changes, commit, and push the temporary branch
-
-```shell
-git commit -am "Fixes for $tag"
-git push -u origin "$btag"
-```
-
-#### 3) Delete old local tag pointing to the old commit, recreate the tag locally at the new HEAD
-
-(You’re already on `$btag`, so the extra `git switch "$btag"` is redundant.)
-
-```shell
-git tag -d "$tag"
-git tag "$tag"
-```
-
-#### 4) Replace the remote tag pointing to the new commit
-
-First delete the old remote tag, then push the new one. 
-Force-update the remote tag explicitly because tags are immutable by convention and many servers reject non-fast-forward tag updates unless forced.
-
-```shell
-git push origin ":$rtag"
-git push --force origin "$rtag"
-```
-
-#### 5) Update the GitHub Release (and assets) if necessary
-* If you uploaded release assets (binaries / custom .tar.gz / etc.):
-   update the existing release by removing the old assets and uploading the new ones (or delete and recreate the release).
-   Moving the tag does not replace uploaded assets.
-* If only GitHub-generated source archives are used (“Source code (tar.gz/zip)”):
-  you can usually leave the release as-is; it will continue to be “for $tag”, and the generated archives will 
-  follow the updated tag (may take a short while due to caching).
-* If release notes/changelog should change:
-  either edit the existing release notes, or delete and recreate the release for $tag.
-
-#### 6) Cleanup: delete the temporary branch (remote + local)
-
-```shell
-git push origin --delete "$btag"
-git switch main
-git branch -D "$btag"
-```
-
+[Back to contents](#contents)
 
 <br/>
 
@@ -181,11 +84,11 @@ Switch to an existing branch:
 git checkout branchname
 ```
 
-Merge changes from branch1 into branch2 (one of them can be main). Use `rebase` for a clean history. 
+Merge changes from branch1 into branch2 (one of them can be main). Use `rebase` for a clean history.
 Alternatively, you can use `merge` to keep the history of both branches.
 ```shell
 git checkout branch2
-git merge/rebase branch1 
+git merge/rebase branch1
 ```
 
 Push a branch to remote:
@@ -208,6 +111,187 @@ List all remote branches:
 - `git branch --merged`: lists branches that have been merged into the current branch
 - `git branch --no-merged`: lists branches that have not been merged into the current branch
 
+<br/>
+
+## Take specific files from another branch (not a full merge)
+
+When you only want one or a few files from another branch (or commit/tag), don't merge the whole branch —
+pull just those paths into your current working tree.
+
+> ⚠️ These commands **overwrite** the local copy of the listed paths. Any uncommitted changes to them are
+> lost. Run `git status` first if unsure.
+
+#### Preview the difference first
+
+```shell
+git diff main..otherbranch -- path/to/file        # what would change in that file
+git show otherbranch:path/to/file                 # print the file as it is on otherbranch
+```
+
+#### Copy the files over (replace local version)
+
+```shell
+# Modern (recommended). --source can be a branch, tag, or commit SHA.
+git restore --source=otherbranch --staged --worktree -- path/to/file [more/files...]
+
+# Classic equivalent (also stages the result):
+git checkout otherbranch -- path/to/file [more/files...]
+```
+
+`git checkout <branch> -- <path>` updates both the working tree and the index (already staged).
+`git restore --source=<ref> -- <path>` updates only the working tree by default — add `--staged` (as above)
+to also stage it. Then commit normally:
+
+```shell
+git add path/to/file        # only needed if the file is not already staged
+git commit -m "Bring path/to/file from otherbranch"
+```
+
+#### Take only some changes within a file (interactive, hunk by hunk)
+
+This is the closest thing to "merging" a single file: pick which hunks to bring in.
+
+```shell
+git restore -p --source=otherbranch -- path/to/file   # or: git checkout -p otherbranch -- path/to/file
+```
+
+#### True 3-way merge of a single file
+
+`checkout`/`restore` *replace* the file; they do not merge its content with yours. For an actual
+line-by-line merge of one file between two versions, use `git merge-file`:
+
+```shell
+git show otherbranch:path/to/file > /tmp/theirs       # their version
+git show $(git merge-base HEAD otherbranch):path/to/file > /tmp/base   # common ancestor
+git merge-file path/to/file /tmp/base /tmp/theirs     # merges into path/to/file, marks conflicts
+```
+
+<br/>
+
+## Conflicts
+
+### 1. Resolve Conflicts
+
+- Check what’s conflicted:
+
+```shell
+git status
+```
+
+* **Text conflicts (`UU`, etc.)**: open file and fix `<<<<<<< ======= >>>>>>>`, then:
+
+```shell
+git add path
+```
+
+* **Keep one side** (choose ours or theirs):
+
+```shell
+git checkout --ours  path   # keep our version (rebase source)
+git checkout --theirs path  # keep their version (rebase target)
+git add path
+```
+
+* **You want the file removed (e.g. `DU` / delete-vs-modify conflict)**:
+
+```shell
+git rm -- path
+# if the file is already gone locally:
+git rm --cached -- path
+git add -u
+```
+
+### 2. Finalize a rebase or a merge
+
+```shell
+git rebase --continue   # repeat until it finishes
+git push origin branch2
+```
+
+or
+```shell
+git commit -m "merge branch1 into branch2"
+git push origin branch2
+```
+
+<br/>
+
+
+### Unmerged status codes
+
+* `DD` both deleted
+* `AU` added by us
+* `UD` deleted by them
+* `UA` added by them
+* `DU` deleted by us *(often: decide keep vs delete; use `git rm` to delete)*
+* `AA` both added
+* `UU` both modified
+
+[Back to contents](#contents)
+
+<br/>
+
+## How to split several changes and make different PRs
+
+Start each pull request (PR) from the same base branch, usually `origin/main`. Choose a commit if it
+contains exactly the change you want. Choose files if the change spans several commits or a commit
+includes unrelated files.
+
+Start at the repository root. A separate worktree lets you keep your original checkout on `dev`.
+The examples use committed changes from your local `dev` branch, so you don't need to push it first.
+
+```shell
+git fetch origin
+git log --oneline origin/main..dev --
+git diff --name-status origin/main...dev --
+original_repo=$(pwd)
+git worktree add --detach ../pr-work origin/main
+cd ../pr-work
+```
+
+### 1. Pick a specific commit
+
+Replace `abc1234` with the commit ID from the log. Cherry-picking applies the changes introduced by
+that commit to the new branch. For several related commits, list their IDs in order, oldest first.
+
+```shell
+git switch --no-track -c pr-fix origin/main
+git cherry-pick abc1234
+git diff origin/main
+git push -u origin pr-fix
+```
+
+### 2. Pick specific files
+
+Replace the example paths with the files you want. Git restores their full versions from `dev`,
+including any deletions. Review the staged diff for unrelated edits or newer work on `main` that
+the restored files would undo.
+
+```shell
+git switch --no-track -c pr-files origin/main
+git restore --source=dev --staged --worktree -- path/to/file1 path/to/file2
+git diff --cached
+git commit -m "Describe the selected changes"
+git push -u origin pr-files
+```
+
+If a file contains unrelated edits, replace the `git restore` line above with the interactive form.
+Answer `y` to include a hunk or `n` to skip it. Then continue with `git diff --cached`.
+
+```shell
+git restore -p --source=dev --staged --worktree -- path/to/file
+```
+
+After each push, open a PR on GitHub with `main` as the base and the branch you pushed as the compare
+branch. Repeat either recipe with a new branch name for each PR. If one PR requires another, wait for
+the first to merge and run `git fetch origin` before creating the dependent branch.
+
+When you're done, return to the original checkout and remove the extra worktree.
+
+```shell
+cd "$original_repo"
+git worktree remove ../pr-work
+```
 
 <br/>
 
@@ -305,125 +389,9 @@ forbid force pushes; adding a new commit avoids rewriting history.
 
 Once a request has been merged, submit further changes through a new branch and a new PR or MR.
 
-<br/>
-
-## Take specific files from another branch (not a full merge)
-
-When you only want one or a few files from another branch (or commit/tag), don't merge the whole branch —
-pull just those paths into your current working tree.
-
-> ⚠️ These commands **overwrite** the local copy of the listed paths. Any uncommitted changes to them are
-> lost. Run `git status` first if unsure.
-
-#### Preview the difference first
-
-```shell
-git diff main..otherbranch -- path/to/file        # what would change in that file
-git show otherbranch:path/to/file                 # print the file as it is on otherbranch
-```
-
-#### Copy the files over (replace local version)
-
-```shell
-# Modern (recommended). --source can be a branch, tag, or commit SHA.
-git restore --source=otherbranch --staged --worktree -- path/to/file [more/files...]
-
-# Classic equivalent (also stages the result):
-git checkout otherbranch -- path/to/file [more/files...]
-```
-
-`git checkout <branch> -- <path>` updates both the working tree and the index (already staged).
-`git restore --source=<ref> -- <path>` updates only the working tree by default — add `--staged` (as above)
-to also stage it. Then commit normally:
-
-```shell
-git add path/to/file        # only needed if the file is not already staged
-git commit -m "Bring path/to/file from otherbranch"
-```
-
-#### Take only some changes within a file (interactive, hunk by hunk)
-
-This is the closest thing to "merging" a single file: pick which hunks to bring in.
-
-```shell
-git restore -p --source=otherbranch -- path/to/file   # or: git checkout -p otherbranch -- path/to/file
-```
-
-#### True 3-way merge of a single file
-
-`checkout`/`restore` *replace* the file; they do not merge its content with yours. For an actual
-line-by-line merge of one file between two versions, use `git merge-file`:
-
-```shell
-git show otherbranch:path/to/file > /tmp/theirs       # their version
-git show $(git merge-base HEAD otherbranch):path/to/file > /tmp/base   # common ancestor
-git merge-file path/to/file /tmp/base /tmp/theirs     # merges into path/to/file, marks conflicts
-```
-
+[Back to contents](#contents)
 
 <br/>
-
-## Conflicts
-
-### 1. Resolve Conflicts
-
-- Check what’s conflicted:
-
-```shell
-git status
-```
-
-* **Text conflicts (`UU`, etc.)**: open file and fix `<<<<<<< ======= >>>>>>>`, then:
-
-```shell
-git add path
-```
-
-* **Keep one side** (choose ours or theirs):
-
-```shell
-git checkout --ours  path   # keep our version (rebase source)
-git checkout --theirs path  # keep their version (rebase target)
-git add path
-```
-
-* **You want the file removed (e.g. `DU` / delete-vs-modify conflict)**:
-
-```shell
-git rm -- path
-# if the file is already gone locally:
-git rm --cached -- path
-git add -u
-```
-
-### 2. Finalize a rebase or a merge
-
-```shell
-git rebase --continue   # repeat until it finishes
-git push origin branch2
-```
-
-or
-```shell
-git commit -m "merge branch1 into branch2"
-git push origin branch2
-```
-
-<br/>
-
-
-### Unmerged status codes
-
-* `DD` both deleted
-* `AU` added by us
-* `UD` deleted by them
-* `UA` added by them
-* `DU` deleted by us *(often: decide keep vs delete; use `git rm` to delete)*
-* `AA` both added
-* `UU` both modified
-
-<br/>
-
 
 ## History
 
@@ -503,8 +471,8 @@ git reset --hard HEAD~1
 git push --force-with-lease
 ```
 
-> ⚠️ Only do this on a branch you control. Rewriting shared history breaks other clones — on a shared branch
-> use `git revert` instead.
+> ⚠️ Only do this on a branch you control. Rewriting shared history breaks other clones.
+> On a shared branch, use `git revert` instead.
 
 #### Recover a commit dropped by mistake
 
@@ -514,6 +482,127 @@ git push --force-with-lease
 git reflog                 # find the SHA of the lost commit
 git reset --hard <sha>     # or: git cherry-pick <sha>
 ```
+
+[Back to contents](#contents)
+
+<br/>
+
+## Publish an immutable release and move its major-version tag
+
+Use two tags for a versioned GitHub Action or other project:
+
+* `v1.0.1` is the immutable release tag. Never move or reuse it.
+* `v1` is a moving compatibility tag. Users who specify `uses: owner/repository@v1` receive the latest
+  compatible `v1.x.x` release.
+
+The GitHub Release must remain attached to `v1.0.1`. Only the `v1` tag moves; there is no separate moving
+GitHub Release.
+
+#### 1) Publish the GitHub Release
+
+On the repository's GitHub page:
+
+1. Open **Releases** and select **Draft a new release**.
+2. Create (or choose) the `v1.0.1` tag.
+3. Add the release title, notes, and any assets.
+
+
+#### 2) Create or update the major-version tag
+
+Set the immutable version and the moving major version:
+
+```shell
+version=v1.0.1
+major=v1
+```
+
+Only after the GitHub Release for `v1.0.1` is published, point `v1` at it. On the first release this creates
+`v1`; on every later release (`v1.0.2`, `v1.1.2`, ...) the same command updates `v1` to the newest immutable
+tag. Fetch the tag GitHub just created, point the local `v1` tag at the commit referenced by `$version`, then
+force-update only that tag on GitHub:
+
+```shell
+git fetch origin tag "$version"
+git tag -f "$major" "$version^{}"
+git push --force origin "refs/tags/$major"
+```
+
+The `^{}` suffix dereferences the version tag, so `v1` points directly to the release commit. Force is
+required because moving a tag is a non-fast-forward update (and is harmless the first time, when `v1` does not
+yet exist). Protect immutable tags such as `v*.*.*` with a GitHub tag ruleset, while allowing the major tags
+intended to move.
+
+<br/>
+
+## Update a tag / release (rewrite an existing tag)
+
+**Use these Variables**
+
+* `tag`: the GitHub tag name (e.g. `v1.2.3`)
+* `btag`: temporary branch name created from the tag
+* `rtag`: full tag ref path (`refs/tags/<tag>`), used for remote deletion
+
+Example: `tag=v1.2.3`
+
+```shell
+btag="b$tag"
+rtag="refs/tags/$tag"
+```
+
+#### 1) Create and switch to a temporary branch from the existing tag
+
+```shell
+git fetch origin --tags
+git switch -c "$btag" "$tag"
+```
+
+#### 2) Make changes, commit, and push the temporary branch
+
+```shell
+git commit -am "Fixes for $tag"
+git push -u origin "$btag"
+```
+
+#### 3) Delete old local tag pointing to the old commit, recreate the tag locally at the new HEAD
+
+(You’re already on `$btag`, so the extra `git switch "$btag"` is redundant.)
+
+```shell
+git tag -d "$tag"
+git tag "$tag"
+```
+
+#### 4) Replace the remote tag pointing to the new commit
+
+First delete the old remote tag, then push the new one.
+Force-update the remote tag explicitly because tags are immutable by convention and many servers reject
+non-fast-forward tag updates unless forced.
+
+```shell
+git push origin ":$rtag"
+git push --force origin "$rtag"
+```
+
+#### 5) Update the GitHub Release (and assets) if necessary
+* If you uploaded release assets (binaries / custom .tar.gz / etc.):
+   update the existing release by removing the old assets and uploading the new ones
+   (or delete and recreate the release).
+   Moving the tag does not replace uploaded assets.
+* If only GitHub-generated source archives are used (“Source code (tar.gz/zip)”):
+  you can usually leave the release as-is; it will continue to be “for $tag”, and the generated archives
+  will follow the updated tag (may take a short while due to caching).
+* If release notes/changelog should change:
+  either edit the existing release notes, or delete and recreate the release for $tag.
+
+#### 6) Cleanup: delete the temporary branch (remote + local)
+
+```shell
+git push origin --delete "$btag"
+git switch main
+git branch -D "$btag"
+```
+
+[Back to contents](#contents)
 
 <br/>
 
@@ -561,14 +650,13 @@ Pick the row for what the token must **do**, not for the repo it lives in:
 A token used by a local tool (not a workflow) should go in a file read by that tool, typically in the home
 dir, for example `.bob`.
 
-
 <br/>
 
 ## Secrets
 
 A **GitHub Actions secret** is an encrypted variable stored in a repository's settings. Workflows in that
-repository read it at runtime via {% raw %}`${{ secrets.SECRET_NAME }}`{% endraw %}; the value is never printed in logs or
-shown to anyone browsing the repo.
+repository read it at runtime via {% raw %}`${{ secrets.SECRET_NAME }}`{% endraw %};
+the value is never printed in logs or shown to anyone browsing the repo.
 
 Keep the two pieces separate — they live in different places:
 
@@ -591,7 +679,6 @@ Keep the two pieces separate — they live in different places:
    - Name: e.g. `GEMC_SRC_PAT` (must match the name referenced in the workflow YAML)
    - Value: paste the token
    - Click **Add secret**
-
 
 <br/>
 
@@ -674,3 +761,5 @@ context".
 |-------------------------|-----------------------|----------------------|-------------------------|
 | `gemc/pygemc`           | `GEMC_SRC_PAT`        | `gemc/src`           | trigger Actions on src  |
 | `gemc/src`              | `CLAS12_SYSTEMS_PAT`  | `gemc/clas12-systems`| trigger Actions on clas12-systems |
+
+[Back to contents](#contents)
